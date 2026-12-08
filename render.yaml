@@ -1,0 +1,15 @@
+# Render Blueprint: deploys Izi Track as a static site.
+services:
+  - type: web
+    name: izi-track
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # The app handles its own routes (/players, /matches/md3, ...), so every path serves index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html
